@@ -130,6 +130,11 @@ doas sh /etc/rc.d/nginx -d restart
 
 ## 6. Iniciar unicorn y asegurar arranque junto con el del computador
 
+Copiar bin/u.sh.plantilla y modificar por lo menos:
+```
+export DIRAP=/var/www/htdocs/sivel2_miorg/
+```
+
 Crear un archivo de ordenes para el arranque por ejemplo ```/etc/rc.d/sivel2amovi``` con algo como (cambiar miusuario por el usuario con el que arrancará unicorn, así como la llave de SECRET_KEY_BASE y como la ruta del sistema):
 ```
 #!/bin/sh
