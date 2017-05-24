@@ -32,7 +32,7 @@ Y al final antes del primer ```mount```, agregar
 Cambiar los ```mount``` para que en lugar de ```"/"``` digan ```"miorg/sivel2"```
 
 
-Editar config/application.rb
+Editar ```config/application.rb```
 ```
 config.relative_url_root = "/miorg/sivel2"
 ```
