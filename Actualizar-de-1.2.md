@@ -25,6 +25,7 @@ git clone https://github.com/pasosdeJesus/sivel2
 cd /var/www/htdocs/sivel2_miorg
 cp ~/tmp/sivel2/* .
 git pull
+rm -rf log/*
 ```
 Configurar, por ejemplo si desde el web se verá en miorg/sivel2:
 
@@ -126,5 +127,36 @@ Reiniciar nginx con:
 ```
 doas sh /etc/rc.d/nginx -d restart
 ```
+
+## 6. Iniciar unicorn y asegurar arranque junto con el del computador
+
+Crear un archivo de ordenes para el arranque por ejemplo ```/etc/rc.d/sivel2amovi``` con algo como (cambiar miusuario por el usuario con el que arrancará unicorn, así como la llave de SECRET_KEY_BASE y como la ruta del sistema):
+```
+#!/bin/sh
+servicio="USUARIO_AP=miusuario SECRET_KEY_BASE=ef47b44c7aa973b369592de28c1a7f5dd847cab1da17c149a0f099a7e4c79f278bbdf0c1ee6ef0118a48c1432a8765f4d0afc118b6ff061926
+bcac163b1ec795 /var/www/htdocs/sivel2_miorg/bin/u.sh"
+
+. /etc/rc.d/rc.subr
+
+rc_check() {
+        ps axw | grep "[r]uby.*unicorn_rails.*sivel2_miorg" > /dev/null
+}
+
+rc_stop() {
+        p=`ps axw | grep "[r]uby.*unicorn_rails.*master.*sivel2_miorg" | sed -e "s/^ *\([0-9]*\) .*/\1/g"`
+        kill $p
+}
+
+rc_cmd $1
+```
+
+Iniciar el servicio con 
+```
+doas sh /etc/rc.d/sivel2miorg start
+```
 Probar que el sitio sea visible de acuerdo a la configuración hecha en nginx.
-## 6. Preparar inicio automático junto con computador
+
+Asegurar arranque junto con el del equipo con:
+```
+rcctl 
+```
