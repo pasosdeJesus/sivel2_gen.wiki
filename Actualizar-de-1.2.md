@@ -75,3 +75,9 @@ Aplicar migraciones para convertir base de datos de 1.2 a 2 (no puede devolverse
 ```
 RAILS_ENV=production rais db:migrate
 ```
+
+Si este procedimiento llega a fallar debe examinar errores y arreglar los datos o eventualmente arreglar migraciones de sivel2_gen.
+
+## 5. Preparar inicio automático junto con computador
+
+Elegir un puerto para el socket de unicorn que manejará la aplicación y establecerlo en 
