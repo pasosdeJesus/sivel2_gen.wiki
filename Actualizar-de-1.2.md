@@ -59,7 +59,10 @@ Crear base de desarrollo en blanco con:
 ```
 rake db:setup
 ```
-
+Preparar para pruebas:
+```
+bin/rails db:environment:set RAILS_ENV=test
+```
 Inicializar base de producción y copiar allí los datos volcados de 1.2:
 ```
 RAILS_ENV=production rails db:create
