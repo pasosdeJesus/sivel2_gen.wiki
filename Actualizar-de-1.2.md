@@ -122,6 +122,9 @@ Dentro de la sección server con ssl que corresponda agregar:
                 root /var/www/htdocs/sivel2_miorg/public/;
         }
 ```
-
-
+Reiniciar nginx con:
+```
+doas sh /etc/rc.d/nginx -d restart
+```
+Probar que el sitio sea visible de acuerdo a la configuración hecha en nginx.
 ## 6. Preparar inicio automático junto con computador
