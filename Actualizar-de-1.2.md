@@ -68,4 +68,7 @@ RAILS_ENV=production rails dbconsole
 miorg_prod=#  \i /var/www/resbase/miorg-dump-Wed-migra.sql
 
 ```
-
+Aplicar migraciones para convertir base de datos de 1.2 a 2 (no puede devolverse):
+```
+RAILS_ENV=production rais db:migrate
+```
