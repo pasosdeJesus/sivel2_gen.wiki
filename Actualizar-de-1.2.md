@@ -78,6 +78,50 @@ RAILS_ENV=production rais db:migrate
 
 Si este procedimiento llega a fallar debe examinar errores y arreglar los datos o eventualmente arreglar migraciones de sivel2_gen.
 
-## 5. Preparar inicio automático junto con computador
+## 5. Configurar unicorn y nginx
 
-Elegir un puerto para el socket de unicorn que manejará la aplicación y establecerlo en 
+Elegir un puerto único para el socket de unicorn que manejará la aplicación y establecerlo en ```config/unicorn.conf.minimal.rb``` 
+
+```
+listen 2025
+```
+
+En /etc/nginx.conf en la sección http agregar (cambiar 2025 por el mismo puerto de ```config/unicorn.conf.minimal.rb```):
+```
+upstream unicornsivel2miorg {
+            server 127.0.0.1:2025 fail_timeout=0;
+}
+```
+Dentro de la sección server con ssl que corresponda agregar:
+```
+        location /miorg/sivel2 {
+                try_files $uri @unicornsivel2miorg;
+        }
+
+        location @unicornsivel2miorg {
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
+                proxy_set_header Host $http_host;
+                proxy_redirect off;
+                proxy_pass http://unicornsivel2miorg;
+                error_page 500 502 503 504 /500.html;
+                keepalive_timeout 10;
+        }
+
+        location ^~ /miorg/sivel2/assets/ {
+                gzip_static on;
+                expires max;
+                add_header Cache-Control public;
+                root /var/www/htdocs/sivel2_miorg/public/;
+        }
+
+        location ^~ /miorg/sivel2/images/ {
+                gzip_static on;
+                expires max;
+                add_header Cache-Control public;
+                root /var/www/htdocs/sivel2_miorg/public/;
+        }
+```
+
+
+## 6. Preparar inicio automático junto con computador
