@@ -1,8 +1,22 @@
+## 1. Deshabilitar edición en la base 1.2
+
+Desde el directorio del sitio (digamos cd sitios/miorg) editar conf.php y antes de ```global $modulos;``` agregar:
+```
+/** Evita edición de casos
+ * @global bool $GLOBALS['no_permite_editar']
+ */
+$GLOBALS['no_permite_editar'] = true;
+```
+Se dejará como copia histórica.
+
+## 2. Sacar copia de la base 1.2
 Ingresar al directorio del sitio y ejecutar:
 ```../../bin/pgdump.sh```
 Sacar copia del volcado que genera (verá el nombre cuando ejecute la orden anterior), por ejemplo:
 
 ```cp /var/www/resbase/miorg-dump-Wed.sql-s /var/www/resbase/miorg-dump-Wed-migra.sql```
+
+## 3. Preparar directorio con SIVeL2 para la organización
 
 Clonar o copiar SIVeL2 en un directorio usable por el servidor web, por ejemplo
 ```
@@ -37,4 +51,21 @@ Editar ```config/application.rb```
 config.relative_url_root = "/miorg/sivel2"
 ```
 
+## 4. Prepara nuevas bases de datos (desarrollo, pruebas y producción)
+
+Configurar nombres, usuario y clave de base de datos en ```config/database.yml"
+
+Crear base de desarrollo en blanco con:
+```
+rake db:setup
+```
+
+Inicializar base de producción y copiar allí los datos volcados de 1.2:
+```
+RAILS_ENV=production rails db:create
+RAILS_ENV=production rails dbconsole
+...
+miorg_prod=#  \i /var/www/resbase/miorg-dump-Wed-migra.sql
+
+```
 
