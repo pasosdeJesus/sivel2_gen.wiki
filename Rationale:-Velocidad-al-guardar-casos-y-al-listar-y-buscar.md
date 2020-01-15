@@ -4,7 +4,17 @@ Hasta la vesión 2.0b10 el listado de casos se implementó sobre la vista materi
 
 Se hizo así pensando en lograr rapidez al buscar y al presentar el listado de casos.
 
-La vista se refresca cada vez que se guarda un caso, sin embargo justamente por eso es demorado guardar. Cuando la cantidad de casos es 40.000 el refresco de la vista toma más de 15 segundos.
+La vista se refresca cada vez que se crea, edita o elimina un caso (y si no existe también al presentar el índice), sin embargo justamente por eso son demoradas las operaciones de edición. 
+
+Cuando la cantidad de casos es 40.000 el refresco de la vista toma más de 15 segundos.
 
 
+Se experimentó con una opción reciente de PostgreSQL para refrescar vistas materializadas:
+REFRESH CONCURRENTLY MATERIALIZED VIEW.
+
+Al hacerlo así el refresco toma más de 60 segundos, la ventaja es que no bloquea la vista y pueden ejecutarse consultas de sólo lectura concurrentemente.
+
+Está documentado que si se ejecutan dos refrescos a vistas de manera simultanea el tiempo de ejecución de ambas aumenta radicalmente.
+
+Entonces una posibilidad que consideramos es refrescar esa vista sólo cuando no haya consultas --por ejemplo a media noche-- y además crear una entrada del menú que permita a un administrador realizar la operación cuando lo requiera.
 
