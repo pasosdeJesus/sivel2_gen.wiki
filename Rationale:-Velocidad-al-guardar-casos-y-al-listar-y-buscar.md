@@ -13,7 +13,7 @@ Cuando la cantidad de casos es 40.000 el refresco de la vista toma más de 15 se
 # 2. Experimentación con `REFRESH CONCURRENTLY`
 
 Se experimentó con una opción reciente de PostgreSQL para refrescar vistas materializadas:
-REFRESH CONCURRENTLY MATERIALIZED VIEW.
+`REFRESH CONCURRENTLY MATERIALIZED VIEW`.
 
 Al hacerlo así el refresco toma más de 60 segundos, la ventaja es que no bloquea la vista y pueden ejecutarse consultas de sólo lectura concurrentemente.
 
