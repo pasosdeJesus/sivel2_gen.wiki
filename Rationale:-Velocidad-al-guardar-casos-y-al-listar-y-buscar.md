@@ -19,7 +19,10 @@ Al hacerlo así el refresco toma más de 60 segundos, la ventaja es que no bloqu
 
 Está documentado que si se ejecutan dos refrescos a vistas de manera simultanea el tiempo de ejecución de ambas aumenta radicalmente.
 
-# 3. Propuesta
+# 3. Refresco manual requerido cuando son más de 10000 casos
 
-Entonces una posibilidad que consideramos es refrescar esa vista sólo cuando no haya consultas --por ejemplo a media noche-- y además crear una entrada del menú que permita a un administrador realizar la operación cuando lo requiera.
+Aunque se optimizó la consulta de sivel2_gen_conscaso, toma tiempo cuando son bastantes casos, por eso se experimenta mantener refresco automática después de creación, actualización y eliminación para menos de 10.000 caso, pero para más debe hacerse manualmente o mediante tarea cron.
 
+Se agrega verificación que no esté corriendo otro REFRESH antes de ejecutar.
+En el caso del menú, si hay otro REFRESH corriendo presenta el problema al usuario.
+En el caso de la tarea cron, espera hasta que no haya REFRESH en lista de procesos y ejecuta el refresco entonces.
