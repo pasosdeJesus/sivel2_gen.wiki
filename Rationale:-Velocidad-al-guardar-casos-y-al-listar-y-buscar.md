@@ -19,7 +19,7 @@ Al hacerlo así el refresco toma más de 60 segundos, la ventaja es que no bloqu
 
 Está documentado que si se ejecutan dos refrescos a vistas de manera simultanea el tiempo de ejecución de ambas aumenta radicalmente.
 
-# 3. Refresco manual requerido cuando son más de 10000 casos
+# 3. Refresco manual o periodico cuando son más de 10.000 casos
 
 Aunque se optimizó la consulta de sivel2_gen_conscaso, toma tiempo cuando son bastantes casos, por eso se experimenta mantener refresco automática después de creación, actualización y eliminación para menos de 10.000 caso, pero para más debe hacerse manualmente o mediante tarea cron.
 
